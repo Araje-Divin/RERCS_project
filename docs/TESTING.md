@@ -1,5 +1,35 @@
 # RERCS testing
 
+## Report snapshot
+
+The testing report was prepared on 29 November 2026 against commit `459d716`
+plus working-copy fixes and test additions.
+
+| Result | Count |
+| --- | ---: |
+| Test records | 96 |
+| Automated tests | 93 |
+| Automated tests passing | 93 |
+| Passed records | 62 |
+| Failed records | 26 |
+| Blocked records | 6 |
+| Not-run records | 2 |
+| Defects closed | 3 |
+| Defects open | 16 |
+
+Reported coverage increased to 95.37% line coverage and 86.64% branch coverage.
+No automated tests failed in the final regression run.
+
+Three defects were closed: password policy enforcement, login lockout behavior,
+and incident description length limit. Priority open defects include repeated-
+report rate limiting, staff inactivity timeout, permissive CORS, missing audit
+logging, responder decline workflow, reference/phone tracking and reports/
+export functionality.
+
+The report recommends not releasing RERCS for live emergency use until priority
+defects are addressed and acceptance testing is repeated in a production-like
+environment.
+
 ## Run automated tests
 
 From `backend`:
@@ -76,11 +106,11 @@ responders of types police, medical, fire, and other.
 The supplied SRS describes features beyond the current application and these
 tests. Review these gaps before claiming full SRS compliance:
 
-- Account verification codes, failed-login lockout, password reset, and
+- Account verification codes, password reset, and
   15-minute staff inactivity timeout (REQ-1, REQ-4, REQ-5, REQ-7).
-- The SRS password rule requires at least eight characters with letters and
-  numbers; current registration and staff-account validation accepts passwords
-  from six characters and does not enforce that composition rule (Section 5.3).
+- Password composition and login lockout behavior have fixes in the regression
+  scope; final behavior should be confirmed during production-like acceptance
+  testing (Section 5.3).
 - Guest reports, photo uploads, deduplication, phone-call source, configurable
   incident categories, and incident reference numbers (REQ-2, REQ-9, REQ-12,
   REQ-13, REQ-15, REQ-16, REQ-20).
